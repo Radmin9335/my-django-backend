@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>خلاصه گزارش‌ها</title>
+    <style>
+        body {
+            font-family: "Vazir", sans-serif;
+            direction: rtl;
+            margin: 40px;
+            background: #f8f8f8;
+        }
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #f2f2f2;
+        }
+        .no-print {
+            margin-bottom: 20px;
+        }
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1 style="text-align:center;">📊 خلاصه گزارش دانش‌آموزان</h1>
+
+    <!-- فرم بارگذاری فایل Excel -->
+    <div class="no-print">
+        <form action="{% url 'import_excel' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="excel_file" accept=".xlsx,.xls" required>
+            <button type="submit">📥 بارگذاری فایل Excel</button>
+        </form>
+    </div>
+
+    <!-- جدول نمایش داده‌ها -->
+    <table>
+        <thead>
+        <tr>
+            <th>نام</th>
+            <th>نام خانوادگی</th>
+            <th>کلاس</th>
+            <th>مدرسه</th>
+            <th>تعداد پیامک‌ها</th>
+            <th>عملیات</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.first_name }}</td>
+            <td>{{ student.last_name }}</td>
+            <td>{{ student.class_assigned }}</td>
+            <td>{{ student.school }}</td>
+            <td>{{ student.sms_count }}</td>
+            <td><a href="{% url 'student_report' student.id %}">مشاهده گزارش</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">هیچ دانش‌آموزی ثبت نشده است.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- دکمه چاپ -->
+    <div class="no-print" style="text-align:center; margin-top:20px;">
+        <button onclick="window.print()" style="padding:10px 20px; font-size:16px;">🖨️ چاپ خلاصه گزارش</button>
+    </div>
+
+</div>
+</body>
+</html>

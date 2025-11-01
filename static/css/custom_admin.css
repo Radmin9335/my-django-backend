@@ -1,0 +1,13 @@
+/* custom_admin.css */
+body {
+    background-color: #f5f7fa; /* رنگ زمینه */
+}
+
+#header {
+    background-color: #1d4ed8; /* رنگ هدر */
+}
+
+#header h1 a {
+    background: url('/static/img/logo.png') no-repeat left center;
+    padding-left: 60px; /* فاصله برای لوگو */
+}

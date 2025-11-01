@@ -1,0 +1,22 @@
+<table>
+  <thead>
+    <tr>
+      <th>نام</th>
+      <th>نام خانوادگی</th>
+      <th>کلاس</th>
+      <th>عملیات</th> <!-- ستون عملیات اضافه شد -->
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in students %}
+    <tr>
+      <td>{{ student.first_name }}</td>
+      <td>{{ student.last_name }}</td>
+      <td>{{ student.class_assigned }}</td>
+      <td>
+        <a href="{% url 'student_report' student.id %}">مشاهده و چاپ</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
