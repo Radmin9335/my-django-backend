@@ -3,16 +3,20 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'your-secret-key-here'
+# 🔐 بهتره Secret Key رو از متغیر محیطی بخونیم
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'your-secret-key-here')
 
-DEBUG = True
+# 🔹 تو محیط توسعه True، تو Render باید False باشه
+DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
 ALLOWED_HOSTS = [
-    'localhost', 
+    'localhost',
     '127.0.0.1',
-    'faradischool.netlify.app',  # اضافه کنید
-    '.netlify.app',  # برای همه subdomain های netlify
-    ]
+    'faradischool.netlify.app',  # Frontend
+    '.netlify.app',              # همه Subdomain های Netlify
+    os.environ.get('RENDER_EXTERNAL_HOSTNAME', '')  # دامنه Render
+]
+
 INSTALLED_APPS = [
     'grappelli',
     'django.contrib.admin',
@@ -21,17 +25,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
-    # Third party apps - حتماً اضافه کنید
+
+    # Third party apps
     'rest_framework_simplejwt',
     'rest_framework',
     'corsheaders',
-    
-    # Local app
+
+    # Local apps
     'management',
     'import_export',
-    
-    
 ]
 
 GRAPPELLI_ADMIN_TITLE = "مدیریت مدرسه"
@@ -45,6 +47,7 @@ ADMIN_TOOLS_APP_INDEX_DASHBOARD = 'admin_tools.dashboard.apps.DefaultAppIndexDas
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',  # حتماً اول لیست باشه
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # برای سرو فایل استاتیک
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -103,7 +106,9 @@ TIME_ZONE = 'Asia/Tehran'
 USE_I18N = True
 USE_TZ = True
 
+# 🔹 تنظیم فایل‌های استاتیک برای Whitenoise
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
